@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weekly Survey</title>
+</head>
+<body>
+<h3>Weekly Wellness Survey</h3>
+<form id="surveyForm">
+  <label>Stress Level (1 low - 5 high):</label><br>
+  <input type="radio" name="rating" value="1">1
+  <input type="radio" name="rating" value="2">2
+  <input type="radio" name="rating" value="3">3
+  <input type="radio" name="rating" value="4">4
+  <input type="radio" name="rating" value="5">5
+  <br><br>
+  <label>Comments (optional):</label><br>
+  <textarea id="comment"></textarea><br><br>
+  <button type="button" onclick="submitSurvey()">Submit</button>
+</form>
+
+<script>
+const { ipcRenderer } = require('electron');
+const axios = require('axios');
+const deviceId = require('node-machine-id').machineIdSync();
+
+async function submitSurvey() {
+  const rating = document.querySelector('input[name="rating"]:checked').value;
+  const comment = document.getElementById('comment').value;
+  await axios.post('http://localhost:4000/api/survey', {
+    device_id: deviceId,
+    rating: parseInt(rating),
+    comment
+  });
+  alert('Thanks! Your response is anonymous.');
+  window.close();
+}
+</script>
+</body>
+</html>

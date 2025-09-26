@@ -1,0 +1,16 @@
+{
+  "name": "wellness-agent",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "dependencies": {
+    "axios": "^1.6.5"
+  },
+  "devDependencies": {
+    "electron": "^26.2.0"
+  }
+}

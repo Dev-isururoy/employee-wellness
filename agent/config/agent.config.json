@@ -1,0 +1,6 @@
+{
+  "serverUrl": "http://localhost:4000/api",
+  "heartbeatIntervalMinutes": 15,
+  "surveyCron": "0 9 * * FRI",
+  "anonymousSalt": "replace_with_org_salt"
+}
